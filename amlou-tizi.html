@@ -1,37 +1,101 @@
-﻿<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amlou Tizi — catalogue (projet démo)</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amlou Tizi — Machrou3 tajribi (Dima Studio)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7F1E6;--ink:#2B2118;--muted:#6F6253;--pri:#6B3E1F;--olive:#5B6B2F;--line:#E6DCCB}
-*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree;max-width:520px;margin:0 auto}
-.demo{background:var(--ink);color:var(--bg);text-align:center;font:600 11px Figtree;letter-spacing:.12em;padding:8px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
-.logo{font:700 24px/1 'Bricolage Grotesque'}.tag{font:600 12px Figtree;color:var(--olive);background:#E7E8D6;padding:6px 10px;border-radius:999px}
-.ph{margin:0 20px;border-radius:20px;overflow:hidden;aspect-ratio:1}.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.body{padding:20px}
-h1{font:700 32px/1.1 'Bricolage Grotesque';letter-spacing:-.01em}
-.sub{color:var(--muted);margin:8px 0 16px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.badges span{font:600 13px Figtree;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
-.lab{font:600 12px Figtree;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
-.sizes div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.sizes b{display:block;font:700 20px 'Bricolage Grotesque'}.sizes small{color:var(--muted)}
-.sizes .on{border:2px solid var(--pri)}
-.btn{display:block;text-align:center;background:var(--pri);color:#fff;border-radius:999px;padding:16px;font-weight:600;text-decoration:none}
-.note{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
-ul{padding-left:18px;color:var(--muted);margin:22px 0 0}li{margin-bottom:6px}
+/* structure inspirée des pages produit Apple : eyebrow + titre géant, sections claires/sombres en alternance, scènes épinglées, barre d'achat collante */
+:root{--acc:#E8A33D;--ink:#1d1d1f;--paper:#f5f1ea}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:#f5f1ea;font:400 17px/1.7 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;inset-inline:0;z-index:20;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(0,0,0,.55);backdrop-filter:saturate(1.8) blur(20px);font-size:14px}
+nav b{font-weight:800;font-size:17px}nav a{color:var(--acc);text-decoration:none;font-weight:600}
+.demo{position:fixed;bottom:76px;inset-inline:0;z-index:20;text-align:center;font-size:11px;letter-spacing:.06em;color:#9a9a9a;pointer-events:none}
+.eye{font-size:19px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.hl{font-weight:800;font-size:clamp(44px,13vw,110px);line-height:1.12;letter-spacing:-.01em}
+.sub{font-size:19px;color:#a1a1a6;margin-top:14px;max-width:24ch}
+section{position:relative}
+/* scènes épinglées */
+.scene{height:220vh}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:flex-end}
+.stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.2));filter:brightness(var(--b,1));will-change:transform}
+.stick::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 4%,transparent 55%)}
+.txt{position:relative;z-index:2;padding:0 24px 14vh;opacity:var(--o,1);transform:translateY(var(--y,0))}
+.txt.a{position:absolute;top:22vh;bottom:auto;padding:0 24px}
+/* sections */
+.light{background:var(--paper);color:var(--ink);padding:16vh 24px}
+.light .sub{color:#6e6e73}
+.dark{padding:16vh 24px}
+.light img.p{width:100%;border-radius:28px;margin-top:40px;display:block}
+.feat{display:grid;gap:14px;margin-top:40px}
+.feat div{background:#fff;border-radius:24px;padding:26px 24px}
+.feat b{display:block;font-size:22px;font-weight:800;margin-bottom:4px}
+.feat span{color:#6e6e73;font-size:16px}
+.stat{text-align:center;padding:18vh 24px}
+.stat b{display:block;font-weight:800;font-size:clamp(96px,34vw,260px);line-height:1;background:linear-gradient(180deg,#ffd58a,#c9741d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;color:#a1a1a6;font-size:19px;margin-top:6px}
+.steps{display:grid;gap:0;margin-top:44px;counter-reset:s}
+.steps div{counter-increment:s;border-top:1px solid #2a2a2c;padding:22px 0;display:flex;gap:18px;align-items:baseline;font-size:20px}
+.steps div::before{content:counter(s);color:var(--acc);font-weight:800;font-size:28px;min-width:30px}
+.sizes{display:grid;gap:12px;margin-top:36px}
+.sizes label{display:flex;justify-content:space-between;align-items:baseline;border:1.5px solid #333;border-radius:22px;padding:20px 22px;font-size:20px;cursor:pointer}
+.sizes input{display:none}.sizes input:checked+label,.sizes label:has(input:checked){border-color:var(--acc);background:#16120a}
+.sizes b{font-size:28px;font-weight:800;color:var(--acc)}
+.note{color:#6e6e73;font-size:14px;text-align:center;margin:22px 0 14vh}
+/* barre d'achat collante */
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.7);backdrop-filter:blur(20px);display:flex;gap:12px;align-items:center}
+.bar span{font-weight:800;font-size:20px;white-space:nowrap}
+.bar a{flex:1;text-align:center;background:var(--acc);color:#000;font-weight:800;border-radius:999px;padding:13px;text-decoration:none}
+.rev{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rev.in{opacity:1;transform:none}
 </style></head><body>
-<div class="demo">PROJET DÉMO · DIMA STUDIO</div>
-<header><div class="logo">Amlou Tizi</div><span class="tag">Fait à Tafraout</span></header>
-<div class="ph"><img src="amlou.webp" alt="Pot d'amlou avec une cuillère en bois et des amandes"></div>
-<div class="body">
-<h1>Amlou maison, amandes et huile d'argan</h1>
-<p class="sub">Amandes grillées, huile d'argan pure et miel. Rien d'autre.</p>
-<div class="badges"><span>Sans additif</span><span>Pressé cette semaine</span><span>Livré à Casa</span></div>
-<div class="lab">Choisis ton pot</div>
-<div class="sizes"><div><b>250 g</b><small>70 DH</small></div><div class="on"><b>500 g</b><small>130 DH</small></div><div><b>1 kg</b><small>240 DH</small></div></div>
-<a class="btn" href="#">Commander 500 g sur WhatsApp</a>
-<p class="note">Livraison 20 DH · paiement à la livraison</p>
-<ul><li>Se garde 3 mois au frais</li><li>Pot en verre, réutilisable</li></ul>
-</div></body></html>
+<nav><b>Amlou Tizi</b><a href="#buy">Talab</a></nav>
+<div class="demo">Machrou3 tajribi · Dima Studio</div>
 
+<section class="scene" data-s>
+ <div class="stick"><img src="amlou-hd-1.webp" alt="Amlou f mel3a9a d khcheb">
+  <div class="txt"><p class="eye">Mn Tafraout</p><h1 class="hl">Amlou.<br>Bla ghch.</h1><p class="sub">Louz, arghan, 3sal. W safi.</p></div></div>
+</section>
+
+<section class="light">
+ <p class="eye" style="color:#b8731a">L-khoulasa</p><h2 class="hl rev">Tlata dyal l-mokawinat.<br>Bla zyada.</h2>
+ <img class="p rev" src="amlou.webp" alt="Bouta d amlou">
+ <div class="feat">
+  <div class="rev"><b>Louz m7ammer</b><span>Kan7ammrouh kol simana f-dar.</span></div>
+  <div class="rev"><b>Zit l-arghan khalis</b><span>M3assra 3la l-bard, machi mkhlouta.</span></div>
+  <div class="rev"><b>3sal tabi3i</b><span>Bla skar mdaf, bla mawad 7afida.</span></div>
+ </div>
+</section>
+
+<section class="scene" data-s>
+ <div class="stick"><img src="amlou-hd-2.webp" alt="Louz w9tra d zit l-arghan">
+  <div class="txt a"><p class="eye">Tari</p><h2 class="hl">Kay-t3assar<br>had simana.</h2></div></div>
+</section>
+
+<div class="stat rev"><b>3</b><span>Ghir 3 mokawinat, w ghadi t7ess b l-farq mn awl m3la9a.</span></div>
+
+<section class="dark">
+ <p class="eye">Kifach kaywsslek</p><h2 class="hl rev">Mn darna<br>lbab darek.</h2>
+ <div class="steps rev"><div>Kan7ammrou l-louz</div><div>Kanto7nouh m3a l-arghan w l-3sal</div><div>Kanmellouh f bouta d zjaj</div><div>Kaywsslek l Dar l-Bayda</div></div>
+</section>
+
+<section class="dark" id="buy">
+ <p class="eye">Talab</p><h2 class="hl rev">Khtar<br>lboita dyalk.</h2>
+ <div class="sizes rev">
+  <label><span>250 g</span><b>70 DH</b><input type="radio" name="z" value="70" data-g="250"></label>
+  <label><span>500 g</span><b>130 DH</b><input type="radio" name="z" value="130" data-g="500" checked></label>
+  <label><span>1 kg</span><b>240 DH</b><input type="radio" name="z" value="240" data-g="1000"></label>
+ </div>
+ <p class="note">Twsil 20 DH · lkhlass 3end t-tslim · kay-bqa 3 chhor f l-bard</p>
+</section>
+
+<div class="bar"><span id="pr">130 DH</span><a id="wa" href="#">Talab 500 g f WhatsApp</a></div>
+
+<script>
+const sc=[...document.querySelectorAll('[data-s]')];
+function tick(){for(const e of sc){const r=e.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ e.style.setProperty('--s',1.3-p*.25);e.style.setProperty('--b',1-Math.max(0,p-.7)*1.5);e.style.setProperty('--o',1-Math.max(0,p-.65)*3);e.style.setProperty('--y',(p*-50)+'px')}}
+addEventListener('scroll',tick,{passive:true});tick();
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.rev').forEach(x=>io.observe(x));
+// bouton factice : le vrai numéro WhatsApp n'est mis que sur le site livré au client
+document.querySelectorAll('input[name=z]').forEach(i=>i.onchange=()=>{pr.textContent=i.value+' DH';wa.textContent='Talab '+(i.dataset.g==1000?'1 kg':i.dataset.g+' g')+' f WhatsApp'});
+</script></body></html>
